@@ -10,7 +10,7 @@ import Bookmarks from './Bookmarks';
 
 const categories = ['general', 'world', 'nation', 'business', 'technology', 'entertainment', 'sports', 'science', 'health'];
 
-const News = () => {
+const News = ({ onShowBlogs }) => {
   const [headline, setHeadline] = useState(null);
   const [news, setNews] = useState([]);
   const [selectedCategory, setSelectedCategory] = useState('general');
@@ -92,7 +92,7 @@ const News = () => {
       </header>
       <div className="news-content">
         <div className="navbar">
-          <div className="user">
+          <div className="user" onClick={onShowBlogs}>
             <img src={userImg} alt="User" />
             <p>Ieva's Corner</p>
           </div>
