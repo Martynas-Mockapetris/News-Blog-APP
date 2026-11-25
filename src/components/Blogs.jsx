@@ -9,6 +9,8 @@ const Blogs = ({ onBack, onCreateBlog }) => {
   const [title, setTitle] = useState('');
   const [content, setContent] = useState('');
   const [submitted, setSubmitted] = useState(false);
+  const [titleValid, setTitleValid] = useState(true);
+  const [contentValid, setContentValid] = useState(true);
 
   const handleImageChange = (e) => {
     if (e.target.files && e.target.files[0]) {
@@ -20,8 +22,27 @@ const Blogs = ({ onBack, onCreateBlog }) => {
     }
   };
 
+  const handleTitleChange = (e) => {
+    // if (e.target.value.length <= 60) {
+    setTitle(e.target.value);
+    setTitleValid(true);
+    // }
+  };
+
+  const handleContentChange = (e) => {
+    setContent(e.target.value);
+    setContentValid(true);
+  };
+
   const handleSubmit = (e) => {
     e.preventDefault();
+
+    if (!title || !content) {
+      if (!title) setTitleValid(false);
+      if (!content) setContentValid(false);
+      return;
+    }
+
     const newBlog = {
       image: image || noImg,
       title,
@@ -61,8 +82,8 @@ const Blogs = ({ onBack, onCreateBlog }) => {
               </label>
               <input type="file" id="file-upload" onChange={handleImageChange} />
             </div>
-            <input type="text" placeholder="Enter post title" className="title-input" value={title} onChange={(e) => setTitle(e.target.value)} />
-            <textarea placeholder="Enter post content" className="content-input" value={content} onChange={(e) => setContent(e.target.value)}></textarea>
+            <input type="text" placeholder="Enter post title (Max 60 Char)" className={`title-input ${!titleValid ? 'invalid' : ''}`} value={title} onChange={handleTitleChange} maxLength={60} />
+            <textarea placeholder="Enter post content" className={`content-input ${!contentValid ? 'invalid' : ''}`} value={content} onChange={handleContentChange}></textarea>
             <button className="submit-btn" type="submit">
               Submit Post
             </button>

@@ -122,6 +122,16 @@
   color: #ddd;
 }
 
+.title-input.invalid,
+.content-input.invalid {
+  border-bottom: 0.1rem solid #ff4d4f;
+}
+
+.title-input.invalid::placeholder,
+.content-input.invalid::placeholder {
+  color: #ff4d4f;
+}
+
 .title-input::placeholder,
 .content-input::placeholder {
   font-family: 'Comfortaa', sans-serif;
@@ -142,6 +152,10 @@
 .content-input {
   aspect-ratio: 5 / 3;
   resize: none;
+}
+
+.content-input::-webkit-scrollbar {
+  display: none;
 }
 
 .submit-btn {
