@@ -5,15 +5,12 @@ import Calendar from './Calendar';
 import Weather from './Weather';
 import userImg from '../assets/img/user.jpg';
 import noImg from '../assets/img/no-img.png';
-import blogImg from '../assets/img/blog1.jpg';
-import blog2Img from '../assets/img/blog2.jpg';
-import blog3Img from '../assets/img/blog3.jpg';
 import NewsModal from './NewsModal';
 import Bookmarks from './Bookmarks';
 
 const categories = ['general', 'world', 'nation', 'business', 'technology', 'entertainment', 'sports', 'science', 'health'];
 
-const News = ({ onShowBlogs }) => {
+const News = ({ onShowBlogs, blogs }) => {
   const [headline, setHeadline] = useState(null);
   const [news, setNews] = useState([]);
   const [selectedCategory, setSelectedCategory] = useState('general');
@@ -152,42 +149,21 @@ const News = ({ onShowBlogs }) => {
         <div className="my-blogs">
           <h1 className="my-blogs-heading">My Blogs</h1>
           <div className="blog-posts">
-            <div className="blog-post">
-              <img src={blogImg} alt="Post Img" />
-              <h3>Lorem ipsum dolor sit.</h3>
-              <div className="post-buttons">
-                <button className="edit-post">
-                  <i className="bx bx-edit"></i>
-                </button>
-                <button className="delete-button">
-                  <i className="bx bx-x-circle"></i>
-                </button>
+            {blogs.map((blog, index) => (
+              <div className="blog-post" key={index}>
+                <img src={blog.image || noImg} alt={blog.title} />
+                <h3>{blog.title}</h3>
+                {/* <p>{blog.content}</p> */}
+                <div className="post-buttons">
+                  <button className="edit-post">
+                    <i className="bx bx-edit"></i>
+                  </button>
+                  <button className="delete-button">
+                    <i className="bx bx-x-circle"></i>
+                  </button>
+                </div>
               </div>
-            </div>
-            <div className="blog-post">
-              <img src={blog2Img} alt="Post Img" />
-              <h3>Lorem ipsum dolor sit.</h3>
-              <div className="post-buttons">
-                <button className="edit-post">
-                  <i className="bx bx-edit"></i>
-                </button>
-                <button className="delete-button">
-                  <i className="bx bx-x-circle"></i>
-                </button>
-              </div>
-            </div>
-            <div className="blog-post">
-              <img src={blog3Img} alt="Post Img" />
-              <h3>Lorem ipsum dolor sit.</h3>
-              <div className="post-buttons">
-                <button className="edit-post">
-                  <i className="bx bx-edit"></i>
-                </button>
-                <button className="delete-button">
-                  <i className="bx bx-x-circle"></i>
-                </button>
-              </div>
-            </div>
+            ))}
           </div>
         </div>
         <div className="w-c-container">

@@ -1,9 +1,37 @@
 import userImg from '../assets/img/user.jpg';
+import noImg from '../assets/img/no-img.png';
 import './Blogs.css';
 import { useState } from 'react';
 
-const Blogs = ({ onBack }) => {
+const Blogs = ({ onBack, onCreateBlog }) => {
   const [showForm, setShowForm] = useState(false);
+  const [image, setImage] = useState(null);
+  const [title, setTitle] = useState('');
+  const [content, setContent] = useState('');
+
+  const handleImageChange = (e) => {
+    if (e.target.files && e.target.files[0]) {
+      const reader = new FileReader();
+      reader.onloadend = () => {
+        setImage(reader.result);
+      };
+      reader.readAsDataURL(e.target.files[0]);
+    }
+  };
+
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    const newBlog = {
+      image: image || noImg,
+      title,
+      content
+    };
+    onCreateBlog(newBlog);
+    setImage(null);
+    setTitle('');
+    setContent('');
+    setShowForm(false);
+  };
 
   return (
     <div className="blogs-container">
@@ -14,16 +42,16 @@ const Blogs = ({ onBack }) => {
         {showForm ?
           <div className="blogs-right-form">
             <h1>New Post</h1>
-            <form>
+            <form onSubmit={handleSubmit}>
               <div className="img-upload">
                 <label htmlFor="file-upload" className="file-upload">
                   <i className="bx bx-arrow-in-up-square-half" />
                   Upload Image
                 </label>
-                <input type="file" id="file-upload" />
+                <input type="file" id="file-upload" onChange={handleImageChange} />
               </div>
-              <input type="text" placeholder="Enter post title" className="title-input" />
-              <textarea placeholder="Enter post content" className="content-input"></textarea>
+              <input type="text" placeholder="Enter post title" className="title-input" value={title} onChange={(e) => setTitle(e.target.value)} />
+              <textarea placeholder="Enter post content" className="content-input" value={content} onChange={(e) => setContent(e.target.value)}></textarea>
               <button className="submit-btn" type="submit">
                 Submit Post
               </button>
