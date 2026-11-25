@@ -5,6 +5,9 @@ import Calendar from './Calendar';
 import Weather from './Weather';
 import userImg from '../assets/img/user.jpg';
 import noImg from '../assets/img/no-img.png';
+import blogImg from '../assets/img/blog1.jpg';
+import blog2Img from '../assets/img/blog2.jpg';
+import blog3Img from '../assets/img/blog3.jpg';
 import NewsModal from './NewsModal';
 import Bookmarks from './Bookmarks';
 
@@ -146,7 +149,47 @@ const News = ({ onShowBlogs }) => {
         </div>
         <NewsModal showModal={showModal} article={selectedArticle} onClose={() => setShowModal(false)} />
         <Bookmarks show={showBookmarksModal} bookmarks={bookmarks} onClose={() => setShowBookmarksModal(false)} onSelectArticle={handleArticleClick} onDeleteBookmark={handleBookmarkClick} />
-        <div className="my-blogs">My Blogs</div>
+        <div className="my-blogs">
+          <h1 className="my-blogs-heading">My Blogs</h1>
+          <div className="blog-posts">
+            <div className="blog-post">
+              <img src={blogImg} alt="Post Img" />
+              <h3>Lorem ipsum dolor sit.</h3>
+              <div className="post-buttons">
+                <button className="edit-post">
+                  <i className="bx bx-edit"></i>
+                </button>
+                <button className="delete-button">
+                  <i className="bx bx-x-circle"></i>
+                </button>
+              </div>
+            </div>
+            <div className="blog-post">
+              <img src={blog2Img} alt="Post Img" />
+              <h3>Lorem ipsum dolor sit.</h3>
+              <div className="post-buttons">
+                <button className="edit-post">
+                  <i className="bx bx-edit"></i>
+                </button>
+                <button className="delete-button">
+                  <i className="bx bx-x-circle"></i>
+                </button>
+              </div>
+            </div>
+            <div className="blog-post">
+              <img src={blog3Img} alt="Post Img" />
+              <h3>Lorem ipsum dolor sit.</h3>
+              <div className="post-buttons">
+                <button className="edit-post">
+                  <i className="bx bx-edit"></i>
+                </button>
+                <button className="delete-button">
+                  <i className="bx bx-x-circle"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
         <div className="w-c-container">
           <Weather />
           <Calendar />
