@@ -11,7 +11,7 @@ import BlogsModal from './BlogsModal';
 
 const categories = ['general', 'world', 'nation', 'business', 'technology', 'entertainment', 'sports', 'science', 'health'];
 
-const News = ({ onShowBlogs, blogs }) => {
+const News = ({ onShowBlogs, blogs, onEditBlog }) => {
   const [headline, setHeadline] = useState(null);
   const [news, setNews] = useState([]);
   const [selectedCategory, setSelectedCategory] = useState('general');
@@ -168,7 +168,7 @@ const News = ({ onShowBlogs, blogs }) => {
                 <h3>{blog.title}</h3>
                 {/* <p>{blog.content}</p> */}
                 <div className="post-buttons">
-                  <button className="edit-post">
+                  <button className="edit-post" onClick={() => onEditBlog(blog)}>
                     <i className="bx bx-edit"></i>
                   </button>
                   <button className="delete-button">

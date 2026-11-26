@@ -6,19 +6,30 @@ const App = () => {
   const [showNews, setShowNews] = useState(true);
   const [showBlogs, setShowBlogs] = useState(false);
   const [blogs, setBlogs] = useState([]);
+  const [selectedBlog, setSelectedBlog] = useState(null);
+  const [isEditing, setIsEditing] = useState(false);
 
   useEffect(() => {
     const savedBlogs = JSON.parse(localStorage.getItem('blogs')) || [];
     setBlogs(savedBlogs);
   }, []);
 
-  const handleCreateBlog = (newBlog) => {
+  const handleCreateBlog = (newBlog, isEdit) => {
     setBlogs((prevBlogs) => {
-      const updatedBlogs = [...prevBlogs, newBlog];
+      const updatedBlogs = isEdit ? prevBlogs.map((blog) => (blog === selectedBlog ? newBlog : blog)) : [...prevBlogs, newBlog];
       localStorage.setItem('blogs', JSON.stringify(updatedBlogs));
       return updatedBlogs;
     });
+    setIsEditing(false);
+    setSelectedBlog(null);
   };
+
+  const handleEditBlog = (blog) => {
+    setSelectedBlog(blog);
+    setIsEditing(true);
+    setShowNews(false);
+    setShowBlogs(true);
+  }
 
   const handleShowBlogs = () => {
     setShowBlogs(true);
@@ -28,13 +39,15 @@ const App = () => {
   const handleBackToNews = () => {
     setShowNews(true);
     setShowBlogs(false);
+    setIsEditing(false);
+    setSelectedBlog(null);
   };
 
   return (
     <div className="app-container">
       <div className="news-blog-app">
-        {showNews && <News onShowBlogs={handleShowBlogs} blogs={blogs} />}
-        {showBlogs && <Blogs onBack={handleBackToNews} onCreateBlog={handleCreateBlog} />}
+        {showNews && <News onShowBlogs={handleShowBlogs} blogs={blogs} onEditBlog={handleEditBlog} />}
+        {showBlogs && <Blogs onBack={handleBackToNews} onCreateBlog={handleCreateBlog} editBlog={selectedBlog} isEditing={isEditing} />}
       </div>
     </div>
   );

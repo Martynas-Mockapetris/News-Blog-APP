@@ -1,9 +1,9 @@
 import userImg from '../assets/img/user.jpg';
 import noImg from '../assets/img/no-img.png';
 import './Blogs.css';
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 
-const Blogs = ({ onBack, onCreateBlog }) => {
+const Blogs = ({ onBack, onCreateBlog, editBlog, isEditing }) => {
   const [showForm, setShowForm] = useState(false);
   const [image, setImage] = useState(null);
   const [title, setTitle] = useState('');
@@ -11,6 +11,20 @@ const Blogs = ({ onBack, onCreateBlog }) => {
   const [submitted, setSubmitted] = useState(false);
   const [titleValid, setTitleValid] = useState(true);
   const [contentValid, setContentValid] = useState(true);
+
+  useEffect(() => {
+    if (isEditing && editBlog) {
+      setShowForm(true);
+      setImage(editBlog.image);
+      setTitle(editBlog.title);
+      setContent(editBlog.content);
+    } else {
+      setShowForm(false);
+      setImage(null);
+      setTitle('');
+      setContent('');
+    }
+  }, [isEditing, editBlog]);
 
   const handleImageChange = (e) => {
     if (e.target.files && e.target.files[0]) {
@@ -57,7 +71,7 @@ const Blogs = ({ onBack, onCreateBlog }) => {
       title,
       content
     };
-    onCreateBlog(newBlog);
+    onCreateBlog(newBlog, isEditing);
     setImage(null);
     setTitle('');
     setContent('');
@@ -82,7 +96,7 @@ const Blogs = ({ onBack, onCreateBlog }) => {
         )}
         {submitted && <p className="post-submitted">Post submitted successfully!</p>}
         <div className={`blogs-right-form ${showForm ? 'visible' : 'hidden'}`}>
-          <h1>New Post</h1>
+          <h1>{isEditing ? 'Edit Post' : 'New Post'}</h1>
           <form onSubmit={handleSubmit}>
             <div className="img-upload">
               <label htmlFor="file-upload" className="file-upload">
@@ -94,7 +108,7 @@ const Blogs = ({ onBack, onCreateBlog }) => {
             <input type="text" placeholder="Enter post title (Max 60 Char)" className={`title-input ${!titleValid ? 'invalid' : ''}`} value={title} onChange={handleTitleChange} maxLength={60} />
             <textarea placeholder="Enter post content" className={`content-input ${!contentValid ? 'invalid' : ''}`} value={content} onChange={handleContentChange}></textarea>
             <button className="submit-btn" type="submit">
-              Submit Post
+              {isEditing ? 'Update Post' : 'Submit Post'}
             </button>
           </form>
         </div>
