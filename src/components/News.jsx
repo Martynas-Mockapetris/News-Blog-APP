@@ -7,6 +7,7 @@ import userImg from '../assets/img/user.jpg';
 import noImg from '../assets/img/no-img.png';
 import NewsModal from './NewsModal';
 import Bookmarks from './Bookmarks';
+import BlogsModal from './BlogsModal';
 
 const categories = ['general', 'world', 'nation', 'business', 'technology', 'entertainment', 'sports', 'science', 'health'];
 
@@ -165,6 +166,7 @@ const News = ({ onShowBlogs, blogs }) => {
               </div>
             ))}
           </div>
+          <BlogsModal />
         </div>
         <div className="w-c-container">
           <Weather />
