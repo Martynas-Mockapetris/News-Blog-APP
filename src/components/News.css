@@ -346,3 +346,42 @@
   font-family: 'Bebas Neue', sans-serif;
   font-size: 2.25rem;
 }
+
+@media (max-width: 1400px) {
+  .nav-links {
+    row-gap: 1rem;
+  }
+
+  .news-section {
+    overflow: hidden;
+  }
+
+  .news-grid {
+    grid-template-columns: repeat(2, 1fr);
+    grid-template-rows: repeat(3, 1fr);
+    overflow-y: scroll;
+  }
+
+  .news-grid::-webkit-scrollbar {
+    display: none;
+  }
+
+  .blog-posts {
+    overflow-y: scroll;
+  }
+
+  .blog-posts::-webkit-scrollbar {
+    display: none;
+  }
+
+  .blog-post {
+    flex: 0 1 calc(100% - 1rem);
+  }
+}
+
+@media (max-width: 1024px) {
+  .news-grid {
+    grid-template-columns: repeat(1, 1fr);
+    grid-template-rows: repeat(6, 1fr);
+  }
+}
