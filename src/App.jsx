@@ -31,6 +31,14 @@ const App = () => {
     setShowBlogs(true);
   }
 
+  const handleDeleteBlog = (blogToDelete) => {
+    setBlogs((prevBlogs) => {
+      const updatedBlogs = prevBlogs.filter((blog) => blog !== blogToDelete);
+      localStorage.setItem('blogs', JSON.stringify(updatedBlogs));
+      return updatedBlogs;
+    });
+  };
+
   const handleShowBlogs = () => {
     setShowBlogs(true);
     setShowNews(false);
@@ -46,7 +54,7 @@ const App = () => {
   return (
     <div className="app-container">
       <div className="news-blog-app">
-        {showNews && <News onShowBlogs={handleShowBlogs} blogs={blogs} onEditBlog={handleEditBlog} />}
+        {showNews && <News onShowBlogs={handleShowBlogs} blogs={blogs} onEditBlog={handleEditBlog} onDeleteBlog={handleDeleteBlog} />}
         {showBlogs && <Blogs onBack={handleBackToNews} onCreateBlog={handleCreateBlog} editBlog={selectedBlog} isEditing={isEditing} />}
       </div>
     </div>
