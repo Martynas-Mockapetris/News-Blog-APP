@@ -90,3 +90,9 @@
   background-color: #2c3542;
   border-radius: 50%;
 }
+
+@media (max-width: 900px) {
+  .calendar {
+    height: 100%;
+  }
+}
