@@ -228,3 +228,33 @@
     width: 50rem;
   }
 }
+
+@media (max-width: 500px) {
+  .blogs-left img {
+    width: 10rem;
+  }
+
+  .title-input,
+  .content-input {
+    width: 35rem;
+  }
+}
+
+@media (max-width: 400px) {
+  .blogs-left img {
+    top: 10%;
+  }
+
+  .blogs-close-btn {
+    top: 6rem;
+    right: 2rem;
+  }
+
+  .content-input {
+    aspect-ratio: 5 / 2;
+  }
+
+  .blogs-form {
+    row-gap: 2rem;
+  }
+}
